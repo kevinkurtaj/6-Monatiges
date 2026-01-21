@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Einladung • Alexander 🤍 Kevin</title>
+  <style>
+    :root{
+      --bg1:#0b0b10;
+      --bg2:#161622;
+      --text:#f6f6f7;
+      --muted:#cfcfd6;
+      --line:#ffffff1f;
+      --card:#ffffff10;
+      --card2:#ffffff14;
+      --accent:#ffd1dc;
+      --accent2:#c7b5ff;
+      --danger:#ff4d4d;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 20% 10%, rgba(255,209,220,.22), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(199,181,255,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .wrap{width:min(780px, 100%)}
+    .card{
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow:hidden;
+      padding: 22px;
+    }
+    .top{
+      text-align:center;
+      padding: 6px 6px 10px;
+    }
+    .pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:8px 12px;
+      border:1px solid var(--line);
+      border-radius: 999px;
+      background:#ffffff0f;
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+    h1{
+      margin:14px 0 6px;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height:1.12;
+    }
+    .sub{
+      margin:0 auto;
+      max-width:54ch;
+      color:var(--muted);
+      font-size: 15px;
+      line-height:1.7;
+    }
+
+    /* --- Passwort Bereich --- */
+    .lockBox{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      padding:16px;
+      background:#ffffff0d;
+      display:grid;
+      gap:12px;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:center;
+    }
+    input[type="password"]{
+      width:min(340px, 100%);
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background:#0f0f18;
+      color:var(--text);
+      outline:none;
+      font-size: 15px;
+    }
+    input[type="password"]::placeholder{color:#a9a9b6}
+    .btn{
+      appearance:none;
+      border:none;
+      border-radius: 999px;
+      padding:12px 16px;
+      font-weight:700;
+      cursor:pointer;
+      color:#111;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .hint{
+      text-align:center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .status{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height: 28px;
+      gap:10px;
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .xmark{
+      width:22px;height:22px;
+      border-radius: 999px;
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(255,255,255,0.2);
+      background: rgba(255,77,77,0.15);
+      color: var(--danger);
+      font-weight:900;
+      opacity:0;
+      transform: scale(0.9);
+      transition: opacity .15s ease, transform .15s ease;
+    }
+    .xmark.show{
+      opacity:1;
+      transform: scale(1);
+    }
+    .shake{
+      animation: shake .35s ease-in-out 0s 1;
+    }
+    @keyframes shake{
+      0%{transform:translateX(0)}
+      20%{transform:translateX(-8px)}
+      40%{transform:translateX(8px)}
+      60%{transform:translateX(-6px)}
+      80%{transform:translateX(6px)}
+      100%{transform:translateX(0)}
+    }
+
+    /* --- Umschlag + Brief --- */
+    .envelopeStage{
+      display:grid;
+      place-items:center;
+      padding: 8px 6px 0;
+    }
+    .envelopeWrap{
+      width: min(520px, 100%);
+      position: relative;
+      padding: 18px 0 8px;
+    }
+
+    .envelope{
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 16 / 10;
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+
+    /* Umschlag-Body */
+    .env-body{
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(700px 400px at 25% 20%, rgba(255,209,220,.18), transparent 60%),
+        radial-gradient(700px 400px at 80% 10%, rgba(199,181,255,.14), transparent 55%),
+        rgba(255,255,255,0.08);
+    }
+
+    /* Klappe */
+    .flap{
+      position:absolute;
+      left:0; right:0;
+      top:0;
+      height:55%;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform .9s cubic-bezier(.2,.9,.2,1);
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03));
+      border-bottom: 1px solid var(--line);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      pointer-events:none;
+    }
+
+    /* Vorderseite Dreiecke */
+    .front{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+    }
+    .tri-left{
+      position:absolute;
+      left:0; bottom:0;
+      width:55%; height:68%;
+      background: rgba(255,255,255,0.07);
+      clip-path: polygon(0 100%, 100% 100%, 0 0);
+      border-right:1px solid rgba(255,255,255,0.06);
+    }
+    .tri-right{
+      position:absolute;
+      right:0; bottom:0;
+      width:55%; height:68%;
+      background: rgba(255,255,255,0.06);
+      clip-path: polygon(100% 100%, 0 100%, 100% 0);
+      border-left:1px solid rgba(255,255,255,0.06);
+    }
+    .tri-bottom{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      height:62%;
+      background: rgba(255,255,255,0.05);
+      clip-path: polygon(0 100%, 100% 100%, 50% 0);
+      border-top:1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Siegel (klickbar) */
+    .seal{
+      position:absolute;
+      left:50%;
+      top:54%;
+      transform: translate(-50%, -50%);
+      width:56px;height:56px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      display:grid;
+      place-items:center;
+      color:#111;
+      font-weight:900;
+      letter-spacing:.5px;
+      border:1px solid rgba(0,0,0,0.08);
+      transition: opacity .35s ease, transform .15s ease;
+      user-select:none;
+      cursor:pointer;
+    }
+    .seal:hover{ transform: translate(-50%, -50%) scale(1.03); }
+    .seal small{font-weight:900}
+
+    /* Brief */
+    .letter{
+      position:absolute;
+      left:50%;
+      bottom: 10%;
+      transform: translateX(-50%) translateY(34%);
+      width: 86%;
+      height: 86%;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,0.20);
+      background: rgba(15,15,24,0.65);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      padding: 16px 16px 14px;
+      opacity:0;
+      transition: transform .9s cubic-bezier(.2,.9,.2,1), opacity .55s ease;
+      overflow:auto;
+      pointer-events:none; /* erst nach Öffnen interaktiv */
+    }
+
+    .letter h2{
+      margin:0 0 8px;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .letter p{
+      margin: 8px 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    .details2{
+      margin-top: 10px;
+      display:grid;
+      gap:10px;
+    }
+    .infoRow{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background:#ffffff0c;
+      color: var(--text);
+      justify-content:center;
+    }
+    .mapLink{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:12px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#ffffff10;
+      color: var(--text);
+      text-decoration:none;
+      font-weight:700;
+      user-select:none;
+    }
+    .foot{
+      margin-top: 10px;
+      font-size: 12px;
+      color:#bdbdc7;
+      text-align:center;
+    }
+
+    /* --- Open state --- */
+    .open .flap{ transform: rotateX(165deg); }
+    .open .letter{
+      opacity:1;
+      transform: translateX(-50%) translateY(0%);
+      pointer-events:auto;
+    }
+    .open .seal{ opacity:0; pointer-events:none; }
+
+    /* Hidden sections */
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+
+  <main class="wrap">
+    <section class="card">
+
+      <div class="top">
+        <span class="pill">Alexander 🤍 Kevin • 6 Monate</span>
+        <h1>Eine kleine Einladung</h1>
+        <p class="sub">
+          Diese Seite ist nur für dich.  
+          Bitte gib das Passwort ein, um den Umschlag freizuschalten.
+        </p>
+      </div>
+
+      <!-- Passwort -->
+      <div id="lockBox" class="lockBox">
+        <div class="row">
+          <input id="pw" type="password" inputmode="numeric" autocomplete="off"
+                 placeholder="Passwort eingeben…" aria-label="Passwort" />
+          <button id="btn" class="btn">🔓 Freischalten</button>
+        </div>
+
+        <div class="status">
+          <div id="xmark" class="xmark">✖</div>
+          <div id="statusText">Hinweis: Nur Zahlen. Dann erscheint der Umschlag.</div>
+        </div>
+
+        <div class="hint">
+          Danach: Klicke auf das Siegel, um den Brief zu öffnen. 🤍
+        </div>
+      </div>
+
+      <!-- Umschlag + Brief -->
+      <div id="stage" class="envelopeStage hidden">
+        <div class="envelopeWrap">
+          <div id="envelope" class="envelope" aria-label="Briefumschlag">
+            <div class="env-body"></div>
+            <div class="flap"></div>
+
+            <div class="front">
+              <div class="tri-left"></div>
+              <div class="tri-right"></div>
+              <div class="tri-bottom"></div>
+            </div>
+
+            <div id="seal" class="seal" title="Siegel anklicken"><small>6</small></div>
+
+            <div class="letter" role="region" aria-label="Einladung">
+              <h2>Alexander 🤍</h2>
+
+              <p>
+                Sechs Monate mit dir.  
+                Ruhig. Echt. Voller Nähe.
+              </p>
+              <p>
+                Ich will diesen Abend mit dir teilen.
+              </p>
+
+              <div class="details2">
+                <div class="infoRow">📅 Samstag, 1. März</div>
+                <div class="infoRow">⏰ 19:00 Uhr</div>
+                <div class="infoRow">📍 Stuttgart Hbf</div>
+              </div>
+
+              <div id="links" style="display:none; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:12px;">
+                <a class="mapLink"
+                   href="https://www.google.com/maps/search/?api=1&query=Stuttgart+Hauptbahnhof"
+                   target="_blank" rel="noopener">🗺️ Treffpunkt öffnen</a>
+
+                <a id="calendarLink"
+                   class="mapLink"
+                   href="#"
+                   download="alexander-kevin-date.ics">
+                   📅 In Kalender speichern
+                </a>
+              </div>
+
+              <p style="margin-top:12px;">
+                Ich freue mich auf diesen Abend – mit dir. 🤍
+              </p>
+
+              <div class="foot">Du & Ich • 6 Monate • 🤍</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    // Passwort (client-side)
+    const PASSWORD = "250725";
+
+    const pw = document.getElementById("pw");
+    const btn = document.getElementById("btn");
+    const lockBox = document.getElementById("lockBox");
+    const stage = document.getElementById("stage");
+    const envelope = document.getElementById("envelope");
+    const seal = document.getElementById("seal");
+    const links = document.getElementById("links");
+    const xmark = document.getElementById("xmark");
+    const statusText = document.getElementById("statusText");
+
+    let unlocked = false;
+
+    function fail() {
+      xmark.classList.add("show");
+      lockBox.classList.remove("shake");
+      void lockBox.offsetWidth;
+      lockBox.classList.add("shake");
+      statusText.textContent = "Hmm… das war’s noch nicht 🤍";
+      statusText.style.color = "rgba(255, 77, 77, 0.95)";
+      pw.focus();
+      pw.select();
+      setTimeout(() => xmark.classList.remove("show"), 1200);
+    }
+
+    function success() {
+      unlocked = true;
+      statusText.textContent = "Freigeschaltet. Jetzt klick aufs Siegel. 🤍";
+      statusText.style.color = "rgba(199, 255, 220, 0.95)";
+
+      stage.classList.remove("hidden");
+      lockBox.classList.add("hidden");
+    }
+
+    function check() {
+      const val = (pw.value || "").trim();
+      if (val === PASSWORD) success();
+      else fail();
+    }
+
+    btn.addEventListener("click", check);
+    pw.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") check();
+    });
+
+    // Öffnen erst nach Klick aufs Siegel
+    seal.addEventListener("click", () => {
+      if (!unlocked) return;
+      envelope.classList.add("open");
+      // Links erst zeigen, wenn Brief offen ist
+      links.style.display = "flex";
+    });
+
+    // === Kalender-Link (.ics) erzeugen ===
+    // Samstag, 1. März 2026, 19:00–21:30 (lokal)
+    function toICSDate(dateStr, timeStr){
+      return dateStr + "T" + timeStr + "00";
+    }
+
+    const start = toICSDate("20260301", "1900");
+    const end   = toICSDate("20260301", "2130");
+
+    const icsContent =
+`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kevin//Love Invite//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:alexander-kevin-6months@invite
+DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").split(".")[0]}Z
+DTSTART:${start}
+DTEND:${end}
+SUMMARY:6 Monate • Treffen
+LOCATION:Stuttgart Hauptbahnhof
+DESCRIPTION:Ein besonderer Abend. 🤍
+END:VEVENT
+END:VCALENDAR`;
+
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+
+    // Link setzen
+    document.getElementById("calendarLink").href = url;
+  </script>
+</body>
+</html>
